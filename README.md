@@ -1,105 +1,41 @@
-# Logster for Dart/Flutter
+# Logster
 
 ![publisher][publisher]
 ![version][version]
 ![likes][likes]
 ![points][points]
-![popularity][popularity]
 ![downloads][downloads]
 
----
+Lightweight, zero-dependency structured logger for Dart and Flutter.
 
-**_An extensible logger for applications, packages and plugins._**
+## Install
 
----
-
-## Features
-
-Logging and Debugging Tools
-
----
-
-## Getting started
-
-To add the package, `logster`, in a project:
-
-1.  Depend on it
-
-    - Add `logster` under `dependencies` in the `pubspec.yaml` file
-
-      ```yaml
-      dependencies:
-        logster: any
-      ```
-
-    - Or run this command
-
-      ```sh
-      dart pub add logster
-      ```
-
-2.  Install it
-
-    - From the terminal: Run
-
-      ```sh
-      dart pub get
-      ```
-
-3.  Import it
-
-    - Add a corresponding `import` statement in the source code
-
-      ```dart
-      import 'package:logster/logster.dart';
-      ```
-
----
+```sh
+dart pub add logster
+```
 
 ## Usage
 
-To use the package, add the `.logs` extension to any variable, and it will print a log to the console along with its runtime type.
-
 ```dart
-var a = 10;
-a.logs; // [int] 10
-```
+import 'package:logster/logster.dart';
 
-```dart
-var b = 2.0;
-b.logs; // [double] 2.0
-```
+Logster.configure(
+  rootName: 'MyApp',
+  minLevel: LogLevel.debug,
+  redactors: [KeyRedactor()],
+  sinks: [const DeveloperLogSink(), const ConsoleLogSink()],
+);
 
-```dart
-var c = 'x';
-c.logs; // [String] x
-```
+final log = Logster.named('Auth');
+log.info('Signed in', fields: {'userId': 'u_42', 'token': 'secret'});
+final profile = await log.measure('load_profile', fetchProfile);
 
-```dart
-var d = true;
-d.logs; // [bool] true
+final sum = [10, 20].logs.reduce((a, b) => a + b);
+sum.logAs('Total', level: LogLevel.info);
 ```
-
-```dart
-var e = [a, b];
-e.logs; // [List<num>] [10, 2.0]
-```
-
-```dart
-var f = {c, d};
-f.logs; // [CompactImmutableLinkedHashSet<Object>] {x, true}
-```
-
-```dart
-var g = {a: b, c: d};
-g.logs; // [InternalImmutableLinkedHashMap<Object, Object>] {10: 2.0, x: true}
-```
-
----
 
 [publisher]: https://img.shields.io/pub/publisher/logster
 [version]: https://img.shields.io/pub/v/logster
 [likes]: https://img.shields.io/pub/likes/logster
 [points]: https://img.shields.io/pub/points/logster
-[popularity]: https://img.shields.io/pub/popularity/logster
 [downloads]: https://img.shields.io/pub/dm/logster

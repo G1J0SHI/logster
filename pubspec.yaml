@@ -1,12 +1,21 @@
 name: logster
-description: An extensible logger for applications, packages and plugins.
-version: 0.1.0
+description: A lightweight, extensible, zero-dependency structured logger for Dart and Flutter apps, packages, and plugins.
+version: 0.2.0
 
 homepage: https://G1Joshi.dev/docs/logster/about/
 repository: https://github.com/G1J0SHI/logster
+issue_tracker: https://github.com/G1J0SHI/logster/issues
+
+topics:
+  - logging
+  - logger
+  - debugging
+  - diagnostics
+  - observability
 
 environment:
-  sdk: ">=2.12.0 <3.0.0"
+  sdk: ^3.14.0
 
 dev_dependencies:
-  analysis_options: ^2.0.1
+  analysis_options: ^2.1.0
+  test: ^1.25.6

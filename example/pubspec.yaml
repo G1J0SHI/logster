@@ -1,16 +1,14 @@
 name: example
-description: A new Dart project.
-
+description: Examples for the logster package.
 publish_to: "none"
-
-version: 1.0.0+1
+version: 1.0.0
 
 environment:
-  sdk: ">=2.12.0 <3.0.0"
+  sdk: ^3.14.0
 
 dependencies:
   logster:
     path: ../
 
 dev_dependencies:
-  analysis_options: ^2.0.1
+  analysis_options: ^2.1.0

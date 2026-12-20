@@ -1,7 +1,14 @@
+# https://dart.dev/tools/private-files
 .dart_tool/
-.packages
+.flutter-plugins-dependencies
+.DS_Store
+
+# Avoid committing pubspec.lock for library packages; see
+# https://dart.dev/tools/pub/private-files#pubspec-lock.
+pubspec.lock
 
 build/
-
-pubspec.lock
+coverage/
+**/doc/
 **/doc/api/
+docs/
